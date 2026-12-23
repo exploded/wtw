@@ -9,13 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/styles.css">
-<script src="/static/htmx.min.js"></script>
+{{/* noSwap: htmx 4 swaps error responses by default; keep them off the page.
+     history reload: Back loads the page again. Patching the old one could leave tabs and buttons dead. */}}
+<meta name="htmx-config" content='{"noSwap": [204, 304, "4xx", "5xx"], "history": "reload"}'>
+{{/* /static is cached for a week: change the version when the file changes. */}}
+<script src="/static/htmx.min.js?v=4.0.2"></script>
 </head>
 <body>
 <div id="app">
 {{block "content" .}}{{end}}
 </div>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=2"></script>
 </body>
 </html>
 {{end}}

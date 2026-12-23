@@ -12,7 +12,7 @@
         <p class="lede lede--tight">{{.UserEmail}}</p>
       </div>
     </div>
-    <button class="btn btn--ghost" hx-post="/auth/logout" hx-target="body">Sign out</button>
+    <button class="btn btn--ghost" hx-post="/auth/logout" hx-disable="this" hx-target="body">Sign out</button>
   </section>
 
   {{if .TopShows}}
@@ -76,7 +76,7 @@
       <div class="partner-actions">
         <a href="/together/{{.PartnershipID}}" class="btn btn--ghost btn--sm">Watch together</a>
         <button class="btn btn--ghost btn--sm btn--danger"
-                hx-post="/partners/{{.PartnershipID}}/remove"
+                hx-post="/partners/{{.PartnershipID}}/remove" hx-disable="this"
                 hx-confirm="Remove this partner?"
                 hx-target="closest .settings-row"
                 hx-swap="outerHTML">Remove</button>
@@ -93,7 +93,7 @@
         <p>Waiting for {{.Email}} to accept...</p>
       </div>
       <button class="btn btn--ghost btn--sm btn--danger"
-              hx-post="/partners/{{.PartnershipID}}/remove"
+              hx-post="/partners/{{.PartnershipID}}/remove" hx-disable="this"
               hx-target="closest .settings-row"
               hx-swap="outerHTML">Cancel</button>
     </div>
@@ -109,11 +109,11 @@
       </div>
       <div class="partner-actions">
         <button class="btn btn--primary btn--sm"
-                hx-post="/partners/{{.PartnershipID}}/accept"
+                hx-post="/partners/{{.PartnershipID}}/accept" hx-disable="this"
                 hx-target="closest .settings-row"
                 hx-swap="outerHTML">Accept</button>
         <button class="btn btn--ghost btn--sm btn--danger"
-                hx-post="/partners/{{.PartnershipID}}/remove"
+                hx-post="/partners/{{.PartnershipID}}/remove" hx-disable="this"
                 hx-target="closest .settings-row"
                 hx-swap="outerHTML">Decline</button>
       </div>
@@ -126,7 +126,7 @@
         <strong>Add a partner</strong>
         <p>Enter their email to link accounts and get shared recommendations.</p>
       </div>
-      <form class="partner-form" hx-post="/partners/add" hx-target="#partnerMsg" hx-swap="innerHTML">
+      <form class="partner-form" hx-post="/partners/add" hx-disable="find button[type=submit]" hx-target="#partnerMsg" hx-swap="innerHTML">
         <input type="email" name="email" placeholder="partner@example.com" aria-label="Partner email address" required class="partner-input">
         <button type="submit" class="btn btn--primary btn--sm">Link</button>
       </form>

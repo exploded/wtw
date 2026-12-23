@@ -12,7 +12,7 @@ available) before reporting done. Do not claim a fix works without exercising th
 Use `go-htmx-skill` for template/HTMX/UI work and `sqlc-sqlite` for query work.
 
 ## Stack
-Go 1.26, stdlib `net/http`, html/template + HTMX, modernc.org/sqlite (pure Go) via
+Go 1.26, stdlib `net/http`, html/template + HTMX 4.0.2 (`static/htmx.min.js`), modernc.org/sqlite (pure Go) via
 sqlc, Google OAuth (`golang.org/x/oauth2`), TMDB API, Anthropic Messages API
 (model `claude-sonnet-5-5`, `claudeModel` in `internal/recommend/engine.go`).
 

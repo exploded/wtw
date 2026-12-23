@@ -1,13 +1,6 @@
-// htmx loading shimmer
-document.body.addEventListener('htmx:beforeRequest', function(e) {
-  e.detail.elt.classList.add('htmx-request');
-});
-document.body.addEventListener('htmx:afterRequest', function(e) {
-  e.detail.elt.classList.remove('htmx-request');
-});
-
-// Update catalog stats on rating change
-document.body.addEventListener('statsUpdate', function(e) {
+// Update catalog stats on rating change. On document, not body: the rated card has
+// been replaced by then, so htmx fires the event on document.
+document.addEventListener('statsUpdate', function(e) {
   var old = e.detail.old;
   var neu = e.detail.new;
   var statIds = ['favourite', 'liked', 'disliked'];

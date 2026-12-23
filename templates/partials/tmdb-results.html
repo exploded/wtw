@@ -19,7 +19,7 @@
       <span class="badge badge--muted">In catalog</span>
       {{else}}
       <button class="btn btn--sm btn--accent"
-              hx-post="/catalog/add-tmdb/{{.TmdbID}}"
+              hx-post="/catalog/add-tmdb/{{.TmdbID}}" hx-disable="this"
               hx-target="closest .tmdb-result"
               hx-swap="outerHTML">Add</button>
       {{end}}

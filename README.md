@@ -51,7 +51,7 @@ Every rating you add — anywhere in the app — sharpens the next set of recomm
 
 ## Built with
 
-Pure Go HTTP server, [HTMX](https://htmx.org) for snappy partial updates, SQLite, [Anthropic Claude](https://www.anthropic.com) for the cinephile's voice, [TMDB](https://www.themoviedb.org) for show metadata, and Google OAuth for sign-in.
+Pure Go HTTP server, [HTMX 4](https://htmx.org) for snappy partial updates, SQLite, [Anthropic Claude](https://www.anthropic.com) for the cinephile's voice, [TMDB](https://www.themoviedb.org) for show metadata, and Google OAuth for sign-in.
 
 ## Run it locally
 
